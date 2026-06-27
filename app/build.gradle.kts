@@ -154,6 +154,15 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.8.4")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 
+    // Android Auto — Car App Library (templates + drawing surface). `app` is
+    // the core template/host contract; `app-projected` is the Android-Auto
+    // (phone-projects-to-head-unit) integration. Apache-2.0. The dash
+    // (soy…mobile.car) reads the same app-scoped stores the phone UI drives;
+    // the phone app is untouched. NOTE: confirm latest stable in Studio — 1.4.x
+    // at time of writing.
+    implementation("androidx.car.app:app:1.4.0")
+    implementation("androidx.car.app:app-projected:1.4.0")
+
     implementation("androidx.datastore:datastore-preferences:1.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 

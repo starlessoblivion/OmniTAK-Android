@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Declares this app to the Android Auto host as a template (Car App Library)
+     app. Required alongside the CarAppService for the host to surface it. -->
+<automotiveApp>
+    <uses name="template" />
+</automotiveApp>

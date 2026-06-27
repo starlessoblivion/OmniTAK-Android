@@ -8,6 +8,15 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <!-- Android Auto — Car App Library. ACCESS_SURFACE lets the NAVIGATION
+         category draw its own MapLibre map onto the head-unit surface;
+         NAVIGATION_/MAP_TEMPLATES gate the templates the dash uses. The dash
+         is display-only and reuses the app's existing location/CoT data, so it
+         adds no data-collection permissions. -->
+    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
+    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+    <uses-permission android:name="androidx.car.app.MAP_TEMPLATES" />
+
     <!-- Issue #5 — foreground service holds the TLS socket warm while the
          app is backgrounded so Android's Doze / app-standby scheduler
          doesn't kill the read loop after ~10s. POST_NOTIFICATIONS is
@@ -100,6 +109,28 @@
             android:name=".domain.TAKConnectionService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+
+        <!-- Android Auto entry point. The host binds this to project the dash
+             onto a head unit. NAVIGATION category grants the drawing surface.
+             SPIKE: declared in the main manifest for sideload/dev-mode testing;
+             move behind an `auto` product flavor before upstream merge so the
+             Play release doesn't declare a NAVIGATION car app (Auto review).
+             See tak-android-auto-buildplan.md §Phase 0. -->
+        <service
+            android:name=".car.OmniTakCarAppService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.NAVIGATION" />
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="androidx.car.app.minCarApiLevel"
+            android:value="1" />
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/automotive_app_desc" />
 
         <!-- Issue #16 — FileProvider for lasso exports (KML / Mission
              Package zip) so we can hand them to the system share sheet
